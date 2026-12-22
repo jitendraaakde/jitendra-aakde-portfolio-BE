@@ -15,7 +15,8 @@ class Config:
     
     # Groq Configuration (Primary API, replacing Gemini)
     GROQ_API_KEY = get_config_value("GROQ_API_KEY", None)
-    GROQ_MODEL = get_config_value("GROQ_MODEL", "llama-3.3-70b-versatile")
+    GROQ_MODEL = get_config_value("GROQ_MODEL", "openai/gpt-oss-120b")
+    GROQ_FALLBACK_MODEL = get_config_value("GROQ_FALLBACK_MODEL", "openai/gpt-oss-20b")
     
     # OpenRouter Configuration (Fallback for Groq)
     OPENROUTER_API_KEY = get_config_value("OPENROUTER_API_KEY", None)
