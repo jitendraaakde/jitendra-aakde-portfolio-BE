@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, model_validator
+from pydantic import BaseModel, EmailStr, Field, model_validator
 from typing import Optional
 from dotenv import load_dotenv
 
@@ -31,8 +31,8 @@ class ContactMessage(BaseModel):
         return self
 
 class ChatRequest(BaseModel):
-    message: str
-    conversation_history: Optional[list] = []
+    message: str = Field(max_length=1000)
+    conversation_history: Optional[list] = Field(default=[], max_length=20)
 
 class ChatResponse(BaseModel):
     reply: str

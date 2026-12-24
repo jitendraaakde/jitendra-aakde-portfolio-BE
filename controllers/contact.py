@@ -1,14 +1,15 @@
-from fastapi import HTTPException, APIRouter
+from fastapi import APIRouter, Depends, HTTPException
 from schemas import ContactMessage
 from utils.email import send_email
 from dotenv import load_dotenv
 from utils.logger import logger
+from utils.rate_limit import DAY, MINUTE, rate_limit
 
 load_dotenv()
 
 router = APIRouter()
 
-@router.post("/contact")
+@router.post("/contact", dependencies=[Depends(rate_limit((2, MINUTE), (5, DAY)))])
 async def submit_contact(contact: ContactMessage):
     """
     Handle contact form submissions and send email
